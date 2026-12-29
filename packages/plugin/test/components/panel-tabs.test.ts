@@ -3,10 +3,9 @@ import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
 
 import PanelTabs from '../../ui/components/PanelTabs.vue';
-import { TABS } from '../../ui/lib/tabs.js';
+import { TABS, type Tab } from '../../ui/lib/tabs.js';
 
-const mountTabs = (modelValue: 'activity' | 'context' | 'debug' = 'activity') =>
-  mount(PanelTabs, { props: { modelValue } });
+const mountTabs = (modelValue: Tab = 'activity') => mount(PanelTabs, { props: { modelValue } });
 
 /** The sliding pill is the only absolutely-positioned span in the nav. */
 const indicatorTransform = (wrapper: ReturnType<typeof mountTabs>): string =>
@@ -41,6 +40,7 @@ describe('PanelTabs', () => {
   it('parks the indicator at the active tab index', () => {
     expect(indicatorTransform(mountTabs('activity'))).toContain('translateX(calc(0 *');
     expect(indicatorTransform(mountTabs('context'))).toContain('translateX(calc(1 *');
-    expect(indicatorTransform(mountTabs('debug'))).toContain('translateX(calc(2 *');
+    expect(indicatorTransform(mountTabs('sync-groups'))).toContain('translateX(calc(2 *');
+    expect(indicatorTransform(mountTabs('debug'))).toContain('translateX(calc(3 *');
   });
 });

@@ -337,6 +337,37 @@ describe.skipIf(!existsSync(DIST_ENTRY))('MCP wire contract (built dist)', () =>
     });
   });
 
+  it('reads a named sync group over MCP without looking up the canvas selection', async () => {
+    const name = '支付失败组';
+    const group = {
+      fileName: 'Checkout',
+      name,
+      layers: [{ nodeId: '2:3', demo: { page: '/checkout', state: '支付失败' } }],
+    };
+    let forwarded: unknown;
+    const plugin = await connectFakePlugin({
+      port: client.port,
+      handlers: {
+        get_sync_group: params => {
+          forwarded = params;
+          return group;
+        },
+      },
+    });
+
+    try {
+      const response = await client.send('tools/call', {
+        name: 'get_sync_group',
+        arguments: { name },
+      });
+      const content = response.result?.content as { text: string }[];
+      expect(forwarded).toEqual({ name });
+      expect(JSON.parse(content[0]?.text ?? '{}')).toEqual(group);
+    } finally {
+      closeSocket(plugin);
+    }
+  });
+
   it('warns on a real tools/call when the connected plugin is out of date', async () => {
     // The assembled product, over real stdio, against a real plugin socket. Every piece of this had
     // unit coverage and the wiring in index.ts had none: deleting the append there left all 1387

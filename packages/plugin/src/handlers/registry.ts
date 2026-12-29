@@ -69,6 +69,7 @@ import { createGetReactionsHandler } from './get-reactions.js';
 import { createGetScreenshotHandler } from './get-screenshot.js';
 import { createGetSelectionHandler } from './get-selection.js';
 import { createGetStylesHandler } from './get-styles.js';
+import { createGetSyncGroupHandler } from './get-sync-group.js';
 import { createGetVariableDefsHandler } from './get-variable-defs.js';
 import { createGetViewportHandler } from './get-viewport.js';
 import { createGroupNodesHandler } from './group-nodes.js';
@@ -295,6 +296,7 @@ export const createSandboxHandlers = (figmaApi: typeof figma): SandboxHandlers =
   const handlers: SandboxHandlers = {
     ping: createPingHandler(figmaCtx),
     get_selection: createGetSelectionHandler(figmaCtx),
+    get_sync_group: createGetSyncGroupHandler(figmaCtx),
     get_document: createGetDocumentHandler(figmaCtx),
     get_node: createGetNodeHandler(figmaCtx),
     get_vector: createGetVectorHandler(figmaCtx),

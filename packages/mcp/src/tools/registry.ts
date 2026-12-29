@@ -76,6 +76,7 @@ import { getReactionsTool } from './get-reactions.js';
 import { getScreenshotTool } from './get-screenshot.js';
 import { getSelectionTool } from './get-selection.js';
 import { getStylesTool } from './get-styles.js';
+import { getSyncGroupTool } from './get-sync-group.js';
 import { getVariableDefsTool } from './get-variable-defs.js';
 import { getVectorTool } from './get-vector.js';
 import { getViewportTool } from './get-viewport.js';
@@ -168,6 +169,7 @@ const DECLARED_TOOL_SPECS: readonly ToolSpec[] = [
   // Reads
   pingTool,
   getSelectionTool,
+  getSyncGroupTool,
   getDocumentTool,
   getNodeTool,
   getNodesInfoTool,

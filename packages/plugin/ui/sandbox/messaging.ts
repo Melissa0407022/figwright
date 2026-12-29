@@ -16,9 +16,14 @@ import {
 } from '../../protocol/bridge.js';
 import type { HostYieldMessage } from '../../protocol/host-yield.js';
 import type { PanelControlMessage } from '../../protocol/panel-control.js';
+import type { SyncGroupsRequest } from '../../protocol/sync-groups.js';
 
 /** Everything the panel is allowed to send up to the sandbox. */
-export type SandboxOutbound = PluginBridgeMessage | PanelControlMessage | HostYieldMessage;
+export type SandboxOutbound =
+  | PluginBridgeMessage
+  | PanelControlMessage
+  | HostYieldMessage
+  | SyncGroupsRequest;
 
 type ParentFrame = { postMessage: (message: unknown, targetOrigin: string) => void };
 

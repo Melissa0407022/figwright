@@ -10,6 +10,7 @@ import PanelTabs from './components/PanelTabs.vue';
 import TabActivity from './components/TabActivity.vue';
 import TabContext from './components/TabContext.vue';
 import TabDebug from './components/TabDebug.vue';
+import TabSyncGroups from './components/TabSyncGroups.vue';
 import { useRelaySession } from './composables/useRelaySession.js';
 import type { Tab } from './lib/tabs.js';
 
@@ -97,6 +98,10 @@ const embedded = computed(() => context.value !== null && isEmbeddedInPanel(cont
             :connected="state.status === 'connected'"
           />
           <TabContext v-else-if="tab === 'context'" :context="context" />
+          <TabSyncGroups
+            v-else-if="tab === 'sync-groups'"
+            :selection-count="context?.selectionCount ?? 0"
+          />
           <TabDebug
             v-else
             :state="state"

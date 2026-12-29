@@ -3,6 +3,7 @@
   "tools": {
     "ping": [],
     "get_selection": [],
+    "get_sync_group": ["name"],
     "get_document": [],
     "get_node": ["nodeId"],
     "get_nodes_info": ["nodeIds"],

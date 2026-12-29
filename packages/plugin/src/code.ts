@@ -5,6 +5,7 @@ import { resumeHostYield } from './cooperative.js';
 import { dispatchSandboxMessage } from './dispatcher.js';
 import { createSandboxHandlers } from './handlers/registry.js';
 import { createPanelController } from './panel.js';
+import { handleSyncGroupsMessage } from './sync-groups.js';
 
 const log = (msg: string): void => console.log(msg);
 
@@ -50,6 +51,12 @@ figma.ui.onmessage = (raw: unknown) => {
   const control = parsePanelControl(raw);
   if (control !== null) {
     panel.apply(control);
+    return;
+  }
+  const syncGroups = handleSyncGroupsMessage(figma, raw);
+  if (syncGroups !== null) {
+    // eslint-disable-next-line unicorn/require-post-message-target-origin
+    figma.ui.postMessage(syncGroups);
     return;
   }
   void (async (): Promise<void> => {
